@@ -2,13 +2,16 @@
 <html lang="ar" dir="rtl">
 
 <head>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>موقعي الأول</title>
 
     <!-- استدعاء خط Cairo -->
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
-
+<!-- روابط مكتبة الإشعارات Toastify -->
+<link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script><!-- روابط مكتبة الإشعارات Toastify -->
     <style>
         /* 1. تنسيق عام */
         body {
@@ -296,6 +299,46 @@
                 font-size: 30px;
             }
         }
+     /* تنسيق البطاقة الأساسية */
+.project-card {
+    position: relative; 
+    overflow: hidden; 
+    border-radius: 10px;
+}
+
+/* تنسيق الصورة */
+.project-card img {
+    width: 100%;
+    display: block;
+    transition: transform 0.4s ease; 
+}
+
+/* تأثير التكبير عند مرور الماوس */
+.project-card:hover img {
+    transform: scale(1.1); 
+}
+
+/* تنسيق الطبقة الشفافة */
+.overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.7); 
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    opacity: 0; 
+    transition: opacity 0.4s ease;
+    text-align: center;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+/* إظهار الطبقة الشفافة عند مرور الماوس */
+.project-card:hover .overlay {
+    opacity: 1;
+}
     </style>
 </head>
 
@@ -356,21 +399,30 @@
     <section class="portfolio" id="portfolio">
         <h2>معرض أعمالي</h2>
         <div class="portfolio-grid">
-            <div class="project-card">
-                <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=600" alt="مشروع 1">
-                <h3>تصميم موقع شخصي</h3>
-                <p>موقع تعريفي متجاوب مع الهواتف.</p>
-            </div>
-            <div class="project-card">
-                <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=600" alt="مشروع 2">
-                <h3>لوحة تحكم (Dashboard)</h3>
-                <p>واجهة مستخدم لعرض البيانات والإحصائيات.</p>
-            </div>
-            <div class="project-card">
-                <img src="https://images.unsplash.com/photo-1522199755839-a2bacb67c546?q=80&w=600" alt="مشروع 3">
-                <h3>متجر إلكتروني</h3>
-                <p>صفحة رئيسية لمتجر ملابس بتصميم عصري.</p>
-            </div>
+           <div class="project-card">
+    <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=600" alt="مشروع 1">
+    
+    <!-- هذه هي الطبقة الشفافة التي ستظهر عند مرور الماوس -->
+    <div class="overlay">
+        <h3>تصميم موقع شخصي</h3>
+        <p>موقع تعريفي متجاوب مع الهواتف</p>
+    </div>
+</div>
+           <div class="project-card">
+    <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=600" alt="مشروع 2">
+    <div class="overlay">
+        <h3>لوحة تحكم (Dashboard)</h3>
+        <p>واجهة مستخدم لعرض البيانات والإحصائيات.</p>
+    </div>
+</div>
+
+<div class="project-card">
+    <img src="https://images.unsplash.com/photo-1522199755839-a2bacb67c546?q=80&w=600" alt="مشروع 3">
+    <div class="overlay">
+        <h3>متجر إلكتروني</h3>
+        <p>صفحة رئيسية لمتجر ملابس بتصميم عصري.</p>
+    </div>
+</div>
         </div>
     </section>
 
@@ -394,34 +446,59 @@
 
     <!-- 8. كود الجافاسكريبت (الزر والنموذج) -->
     <script>
-    // 1. تعريف المتغيرات الخاصة بالزر
-    const discoverBtn = document.querySelector('.hero-btn');
-    const formSection = document.querySelector('.form-container');
-    
-    // 2. كود الزر
-    discoverBtn.addEventListener('click', function (event) {
-        event.preventDefault();
-        formSection.scrollIntoView({ behavior: 'smooth' });
-    });
+    // ننتظر حتى يتم تحميل الصفحة بالكامل
+    document.addEventListener('DOMContentLoaded', function() {
+        
+        const myForm = document.querySelector('form');
+        const formContainer = document.querySelector('.form-container');
 
-    // 3. كود النموذج
-    const myForm = document.querySelector('form');
-    const formContainer = document.querySelector('.form-container');
-    
-    myForm.addEventListener('submit', function (event) {
-        event.preventDefault();
-        const nameInput = document.querySelector('input[type="text"]');
-        const emailInput = document.querySelector('input[type="email"]');
-        const userName = nameInput.value;
-        const userEmail = emailInput.value;
+        // التأكد من وجود النموذج قبل تشغيل الكود
+        if (myForm) {
+            myForm.addEventListener('submit', function(event) {
+                event.preventDefault(); // منع إعادة تحميل الصفحة
 
-        if (userName !== "" && userEmail !== "") {
-            // استخدمنا طريقة الدمج العادية بدلاً من علامات `` لتجنب خطأ المحرر
-            formContainer.innerHTML = 
-                '<h2 style="color: #28a745;">أهلاً بك يا ' + userName + '!</h2>' +
-                '<p>لقد تم تسجيل بريدك (' + userEmail + ') بنجاح. أنت الآن مبرمج حقيقي!</p>';
-        } else {
-            alert('الرجاء تعبئة جميع الحقول أولاً!');
+                // جلب الحقول والقيم
+                const nameInput = document.querySelector('input[type="text"]');
+                const emailInput = document.querySelector('input[type="email"]');
+                
+                // .trim() تحذف المسافات الفارغة
+                const userName = nameInput.value.trim();
+                const userEmail = emailInput.value.trim();
+
+                // التحقق من أن الحقول غير فارغة
+                if (userName !== "" && userEmail !== "") {
+                    
+                    // 1. إظهار إشعار النجاح الأخضر (Toastify)
+                    Toastify({
+                        text: "تم إرسال رسالتك بنجاح!",
+                        duration: 3000,
+                        gravity: "top", 
+                        position: "right", 
+                        style: { background: "#28a745" }, // لون أخضر
+                    }).showToast();
+
+                    // 2. تغيير محتوى النموذج إلى رسالة شكر
+                    formContainer.innerHTML = `
+                        <div style="text-align: center; padding: 30px; background: #f8f9fa; border-radius: 10px; border: 1px solid #c3e6cb;">
+                            <h2 style="color: #28a745; margin-bottom: 15px;">✅ تم الإرسال بنجاح!</h2>
+                            <p style="font-size: 18px;">أهلاً بك يا <strong>${userName}</strong>.</p>
+                            <p>لقد تم استلام بريدك: <strong>${userEmail}</strong></p>
+                            <p style="color: #6c757d; margin-top: 20px;">سأتواصل معك في أقرب وقت ممكن إن شاء الله.</p>
+                        </div>
+                    `;
+                    
+                } else {
+                    // إظهار إشعار الخطأ الأحمر إذا كانت الحقول فارغة
+                    Toastify({
+                        text: "الرجاء تعبئة جميع الحقول أولاً!",
+                        duration: 3000,
+                        close: true,
+                        gravity: "top", 
+                        position: "right", 
+                        style: { background: "#dc3545" }, // لون أحمر
+                    }).showToast();
+                }
+            });
         }
     });
 </script>
